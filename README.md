@@ -12,9 +12,11 @@ I build wardriving hardware, measure antennas properly, and write the tools I wi
 
 - **[PACKET_HOG](https://github.com/FusedStamen/PACKET_HOG)** - 10-node ESP32-C5 carrier board for wardriving. Modular, designed in KiCad, and available to buy.
 - **[StamenScan](https://github.com/FusedStamen/StamenScan)** - passive surveillance infrastructure detection for the WiFi Pineapple Pager.
-- **[antenna-database](https://github.com/FusedStamen/antenna-database)** - 130+ WiFi, LoRa, ADS-B, GPS and LTE antennas measured with a LiteVNA 64 under a written, versioned methodology. Three tiers: VNA bench testing, fixed-location field testing with a Biscuit Ultra, and open-field range comparison. Verdicts are based on worst in-band SWR, not SWR at resonance. Outside contributors are credited in the repo.
 - **[antenna-database-v2](https://github.com/FusedStamen/antenna-database-v2)** - a ground-up rebuild where every entry has a verified purchase source, a manufacturer SKU and a direct link, so you can buy exactly what was tested. Every unit is tested individually, and thresholds are tuned for passive-receive wardriving rather than transmit.
+- **[antenna-database](https://github.com/FusedStamen/antenna-database)** - the original database, now retired in favor of v2 and kept for reference. 130+ WiFi, LoRa, ADS-B, GPS and LTE antennas measured on the bench with a LiteVNA 64. Outside contributors are credited in the repo.
 - **[warroom](https://github.com/FusedStamen/warroom)** - wardrive planning and tracking scripts. Finds streets and 2 km WDGWars cells nobody has covered (from the WiGLE API or a self-hosted warroom database), builds a heat table of where you have already collected from your own WiGLE exports, watches cells for changes, and tracks leaderboard numbers with descriptive-only analysis. Also has read-only probes for the Wardrift API. Credentials and watchlists are never stored in the repo.
+- **[wardrive-route-planner](https://github.com/FusedStamen/wardrive-route-planner)** - a private, phone-first route planner for wardriving. Give it a start point and a drive-time budget and it returns a driving route on real streets, with estimated gains, a GPX track and Apple Maps legs. Self-hosted in one Docker container, built for a Raspberry Pi 5.
+- **[explored-map](https://github.com/FusedStamen/explored-map)** - a self-hosted map of everywhere you have driven, built from your own wardrive logs. GPS tracks are snapped to real roads, places where you stayed are marked, and new drives arrive on their own from the Biscuit app.
 - **[ads-b](https://github.com/FusedStamen/ads-b)** - ADS-B archive logger. A single stdlib-only Python script that polls a dump1090-fa, readsb or tar1090 feed and builds a daily archive of every unique aircraft seen. Runs on Windows and Linux, with setup docs for Task Scheduler and systemd.
 - **[AWUS036ACM_Setup](https://github.com/FusedStamen/AWUS036ACM_Setup)** - sets up the Alfa AWUS036ACM (MT7612U) in monitor mode on the WiFi Pineapple Pager with configurable channel hopping that keeps running after the payload exits, so other payloads can use it immediately.
 
@@ -28,6 +30,7 @@ I build wardriving hardware, measure antennas properly, and write the tools I wi
 - [`wigle_channel_compare`](https://github.com/FusedStamen/Wigle) - Side-by-side channel distribution comparison between two scan datasets, for A/B testing scan configurations
 - [`find_gap_streets`](https://github.com/FusedStamen/warroom) - find residential streets nobody has logged on WiGLE and build a GPX route through them. Quota-aware and resumable
 - [`wigle_cell_heat`](https://github.com/FusedStamen/Wigle) - turn your own WiGLE CSV exports into a per-cell heat table so you can steer routes away from ground you have already covered. No network calls, streams large files
+- [`wigle_density`](https://github.com/FusedStamen/Wigle) - count recent WiFi networks per 2 km grid cell from the WiGLE API, resumable across daily query limits
 - [`beacon_spam_contamination`](https://github.com/FusedStamen/Wigle) - write-up of the firmware teardown hypothesis for self-logged spam beacons, and how it was ruled out
 
 ---
@@ -52,21 +55,21 @@ I build wardriving hardware, measure antennas properly, and write the tools I wi
 
 ---
 
-## WiGLE Stats (last updated 10Nov2026)
+## WiGLE Stats (last updated 22Dec2026)
 
-- **Total unique records:** 11,363,848
-- **Input CSVs processed:** 1,720
+- **Total unique records:** 13,007,192
+- **Input CSVs processed:** 1,900
 - **Countries covered:** 7
-- **US states covered:** 40 (plus DC)
+- **US states covered:** 41 (plus DC)
 
 ### Type Breakdown
 
 | Type | Count |
 |---|---:|
-| BLE | 7,193,367 |
-| WIFI | 3,056,953 |
-| BT | 1,086,172 |
-| LTE | 21,190 |
+| BLE | 8,304,476 |
+| WIFI | 3,588,366 |
+| BT | 1,086,221 |
+| LTE | 21,963 |
 | GSM | 5,404 |
 | WCDMA | 762 |
 
@@ -74,34 +77,34 @@ I build wardriving hardware, measure antennas properly, and write the tools I wi
 
 | Country | Records |
 |---|---:|
-| usa | 10,759,812 |
-| netherlands | 259,367 |
-| mexico | 155,812 |
-| india | 153,375 |
+| usa | 12,403,187 |
+| netherlands | 259,360 |
+| mexico | 155,810 |
+| india | 153,368 |
 | uk | 22,012 |
-| other | 10,973 |
+| other | 10,958 |
 | canada | 2,407 |
 | ireland | 90 |
 
----|---:|
-| BLE | 6,177,566 |
-| WIFI | 2,769,859 |
-| BT | 1,082,536 |
-| LTE | 19,742 |
-| GSM | 5,404 |
-| WCDMA | 762 |
+### Top 15 US States
 
-### Top 15 Countries
-
-| Country | Records |
+| State | Records |
 |---|---:|
-| usa | 9,451,779 |
-| netherlands | 259,370 |
-| mexico | 155,833 |
-| india | 153,381 |
-| uk | 22,012 |
-| other | 10,997 |
-| canada | 2,407 |
+| massachusetts | 6,861,253 |
+| new_jersey | 1,527,486 |
+| connecticut | 727,218 |
+| indiana | 489,838 |
+| minnesota | 353,514 |
+| florida | 341,419 |
+| nevada | 297,409 |
+| maryland | 291,941 |
+| illinois | 258,865 |
+| new_york | 250,218 |
+| california | 133,165 |
+| north_carolina | 131,399 |
+| ohio | 124,176 |
+| rhode_island | 118,565 |
+| delaware | 94,573 |
 
 ---
 
@@ -144,6 +147,7 @@ Everything here is shared for education, research and personal use. These are my
 
 ## Links
 - 🌐 [fusedstamen.com](https://fusedstamen.com)
+- ☕ [Support my projects on Ko-fi](https://ko-fi.com/fusedstamen)
 - 📡 WiGLE username: FusedStamen
 - 💬 [Join my Discord server](https://discord.gg/CbHqnBnq3J)
 - ✉️ [Message me on Discord](https://discord.com/users/407585179494907924) (username: FusedStamen)
